@@ -1,0 +1,68 @@
+{
+  "name": "steelrift-survival",
+  "productName": "Steelrift",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "main": "electron/main.cjs",
+  "author": "Steelrift",
+  "description": "Jeu de survie 2D en monde ouvert, solo ou multijoueur pair-a-pair.",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview --port 4173",
+    "electron": "npm run build && electron .",
+    "dist:win": "npm run build && npm run assets && electron-builder --win portable --publish never",
+    "dist:linux": "npm run build && npm run assets && electron-builder --linux AppImage --publish never",
+    "android:add": "npm run build && cap add android",
+    "android:apk": "npm run build && cap sync android && cd android && ./gradlew assembleDebug",
+    "assets": "node scripts/assets.mjs"
+  },
+  "devDependencies": {
+    "@capacitor/android": "^8.5.0",
+    "@capacitor/cli": "^8.5.0",
+    "@capacitor/core": "^8.5.0",
+    "electron": "^43.4.0",
+    "electron-builder": "^26.15.3",
+    "trystero": "^0.20.0",
+    "vite": "^5.4.0"
+  },
+  "build": {
+    "appId": "com.steelrift.game",
+    "productName": "Steelrift",
+    "copyright": "Steelrift",
+    "asar": true,
+    "compression": "maximum",
+    "directories": {
+      "output": "release",
+      "buildResources": "build"
+    },
+    "files": [
+      "dist/**/*",
+      "electron/**/*",
+      "package.json"
+    ],
+    "win": {
+      "target": [
+        {
+          "target": "portable",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "icon": "build/icon.png"
+    },
+    "portable": {
+      "artifactName": "Steelrift-${version}-windows-x64.exe"
+    },
+    "linux": {
+      "target": [
+        "AppImage"
+      ],
+      "category": "Game",
+      "icon": "build/icon.png",
+      "artifactName": "Steelrift-${version}-linux-x86_64.AppImage"
+    }
+  }
+}

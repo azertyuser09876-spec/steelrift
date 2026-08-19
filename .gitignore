@@ -1,0 +1,9 @@
+*.log
+.DS_Store
+.vite/
+android/
+build/icon.png
+dist/
+ios/
+node_modules/
+release/

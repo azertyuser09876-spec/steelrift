@@ -1,0 +1,13 @@
+{
+  "appId": "com.steelrift.game",
+  "appName": "Steelrift",
+  "webDir": "dist",
+  "android": {
+    "backgroundColor": "#080c15",
+    "allowMixedContent": false,
+    "webContentsDebuggingEnabled": false
+  },
+  "server": {
+    "androidScheme": "https"
+  }
+}
